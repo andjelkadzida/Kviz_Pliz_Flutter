@@ -31,7 +31,7 @@ dependencies:
   flutter:
     sdk: flutter
   parse_server_sdk_flutter: ^10.7.0
-  flutter_dotenv: ^5.2.1
+  flutter_dotenv: ^6.0.2
   shared_preferences: ^2.5.6
 
 

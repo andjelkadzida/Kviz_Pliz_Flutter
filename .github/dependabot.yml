@@ -1,0 +1,60 @@
+# https://docs.github.com/en/code-security/dependabot/working-with-dependabot/dependabot-options-reference
+version: 2
+
+updates:
+  # Main app: Dart packages for Android, iOS, macOS and Windows
+  - package-ecosystem: "pub"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "08:00"
+      timezone: "Europe/Belgrade"
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: "deps"
+    groups:
+      # One PR for all minor/patch updates; major updates get separate PRs
+      pub-minor-patch:
+        update-types:
+          - "minor"
+          - "patch"
+
+  # macOS and Windows: Dart packages of the projects in those folders.
+  # Remove this entry if macos/ and windows/ stop having their own pubspec.yaml.
+  - package-ecosystem: "pub"
+    directories:
+      - "/macos"
+      - "/windows"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "08:00"
+      timezone: "Europe/Belgrade"
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: "deps(desktop)"
+    groups:
+      desktop-minor-patch:
+        update-types:
+          - "minor"
+          - "patch"
+
+  # Android: build tools (Android Gradle Plugin, Kotlin, Gradle wrapper)
+  - package-ecosystem: "gradle"
+    directory: "/android"
+    schedule:
+      interval: "monthly"
+      time: "08:00"
+      timezone: "Europe/Belgrade"
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: "deps(android)"
+    groups:
+      # These versions depend on each other, so update them together
+      android-build-tools:
+        patterns:
+          - "*"
+    ignore:
+      # Ships with the Flutter SDK, not published to a Maven repository
+      - dependency-name: "dev.flutter.*"
